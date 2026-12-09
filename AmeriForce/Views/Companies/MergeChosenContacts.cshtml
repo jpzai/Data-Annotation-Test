@@ -1,0 +1,171 @@
+﻿@model AmeriForce.Models.Companies.CompanyMergeContactsViewModel
+
+@{
+    ViewBag.Title = "Merge Chosen Contacts";
+}
+
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+
+<link href="~/Content/ContactStyleSheet.css" rel="stylesheet" />
+
+<nav aria-label="breadcrumb" align="right">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#">Home</a></li>
+        <li class="breadcrumb-item"><a href="@Url.Action("Index", "Companies" , new { id=999 })">Companies</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Merge Company Contacts for @ViewBag.CompanyName</li>
+    </ol>
+</nav>
+
+<div style="border:0px solid #333;">
+    <div class="container mainPageBody" style="border:1px solid #333;background-color:#fff;">
+
+        @*Company Detail*@
+        <div class="row contactHeader">
+            <div class="col-lg-11" align="left">
+                <div style="border:0px solid black;">
+                    <table align="left">
+                        <tr>
+                            <td valign="middle" style="border:1px solid #fff;padding:10px;">
+                                <i class="fa fa-people-arrows" style="font-size:28px;"></i>
+                            </td>
+                            <td class="leftTextAlign" style="border:1px solid #fff;padding:0px;">
+                                <span class="overviewHeader dealAmount">
+                                    Merge Contacts for @ViewBag.CompanyName
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-lg-1" align="center">
+                &nbsp;
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-12 dividerTableBackground" style="height:3px;">
+                &nbsp;
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-12" style="padding:10px;background-color:#eee;" align="center">
+                @*<a href='@Url.Action("Edit", "Companies", new { id = Model.ID })' class="btn btn-sm btn-primary"> <i class="far fa-edit"></i> Edit</a>
+                    <a href='@Url.Action("MergeContacts", "Companies", new { id = Model.ID })' class="btn btn-sm btn-primary"> <i class="fa fa-people-arrows"></i> Merge Company Contacts</a>*@
+                <a href='@Url.Action("Index", "Companies", new { id = 999 })' class="btn btn-sm btn-primary"> <i class="far fa-arrow-alt-circle-left"></i> Back To Company List</a>
+            </div>
+        </div>
+
+
+        <div class="row">
+            <div class="col-lg-12" style="padding:10px;" align="left">
+
+
+
+@using (Html.BeginForm("MergeChosenContacts", "Companies", FormMethod.Post, new { @createCompanyForm = Model, @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.HiddenFor(model => model.ID)
+
+        <table cellpadding="10" cellspacing="10" class="table table-bordered table-striped">
+            <tr>
+                <td width="200" style="background-color:#999;"></td>
+                @{
+                    for(var i = 0; i < Model.FirstNameList.Count(); i++)
+                    {
+                        <td style="background-color:#999;font-size:large;" class="boldText"> 
+                            @Model.FirstNameList[i].ToString() @Model.LastNameList[i].ToString() 
+                            <br />
+                            <input type="radio" id="cbContactID" name="cbContactID" value="@Model.ContactIDList[i].ToString()" required />
+                            <input type="hidden" id="cbContact@(i)" name="cbContact@(i)" value="@Model.ContactIDList[i].ToString()" />
+                        </td>
+                    }
+                }
+            </tr>
+            <tr>
+                <td style="background-color:#999;font-size:large;" class="boldText">First Name</td>
+                @{
+                    foreach (var item in Model.FirstNameList)
+                    {
+                        <td><input type="radio" id="cbFirstName" name="cbFirstName" value="@item" required /> @item</td>
+                    }
+                }
+            </tr>
+            <tr>
+                <td style="background-color:#999;font-size:large;" class="boldText">Last Name</td>
+                @{
+                    foreach (var item in Model.LastNameList)
+                    {
+                        <td><input type="radio" id="cbLastName" name="cbLastName" value="@item" required /> @item</td>
+                    }
+                }
+            </tr>
+            <tr>
+                <td style="background-color:#999;font-size:large;" class="boldText">Phone</td>
+                @{
+                    foreach (var item in Model.PhoneList)
+                    {
+                        <td><input type="radio" id="cbPhone" name="cbPhone" value="@item" required /> @item</td>
+                    }
+                }
+            </tr>
+            <tr>
+                <td style="background-color:#999;font-size:large;" class="boldText">Mobile Phone</td>
+                @{
+                    foreach (var item in Model.MobilePhoneList)
+                    {
+                        <td><input type="radio" id="cbMobilePhone" name="cbMobilePhone" value="@item" required /> @item</td>
+                    }
+                }
+            </tr>
+            <tr>
+                <td style="background-color:#999;font-size:large;" class="boldText">Email</td>
+                @{
+                    foreach (var item in Model.EmailList)
+                    {
+                        <td><input type="radio" id="cbEmail" name="cbEmail" value="@item" required /> @item</td>
+                    }
+                }
+            </tr>
+            <tr>
+                <td style="background-color:#999;font-size:large;" class="boldText">Owner</td>
+                @{
+                    foreach (var item in Model.OwnerList)
+                    {
+                        <td><input type="radio" id="cbOwner" name="cbOwner" value="@item.OwnerID" required /> @item.OwnerName</td>
+                    }
+                }
+            </tr>
+        </table>
+
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Merge Contacts" class="btn btn-primary" />
+            </div>
+        </div>
+    </div>
+                    }
+
+            </div>
+        </div>
+
+
+        @if (ViewBag.Message != null)
+        {
+            <script type="text/javascript">
+                window.onload = function () {
+                    alert("@ViewBag.Message");
+                };
+            </script>
+        }
+
+
+    </div>
+
+
+</div>

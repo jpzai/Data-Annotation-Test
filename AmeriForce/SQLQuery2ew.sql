@@ -1,0 +1,1 @@
+﻿select companyId, contactid, Referring_Company, Referring_Contact, * from clients where id='006d9-98cfb0212f48'
